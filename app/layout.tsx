@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-git status  title: "Estancias | Encuentra tu próximo alojamiento",
+  title: "Estancias | Encuentra tu próximo alojamiento",
   description: "Explora alojamientos únicos y experiencias inspiradas en viajar.",
 };
 
