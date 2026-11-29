@@ -1,6 +1,6 @@
 import PropertyCard, { PropertyCardProps } from "./PropertyCard";
 
-export interface Property extends PropertyCardProps {}
+export type Property = PropertyCardProps;
 
 interface PropertyGridProps {
   properties: Property[];
@@ -11,7 +11,10 @@ const PropertyGrid = ({ properties, isLoading }: PropertyGridProps) => {
   if (isLoading) {
     return (
       <section className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6 lg:px-10" aria-busy="true" aria-label="Cargando alojamientos">
-        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <p className="mb-5 text-sm font-semibold text-neutral-600" role="status">
+          Cargando alojamientos…
+        </p>
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
             <div key={index} className="animate-pulse">
               <div className="aspect-[4/3] rounded-xl bg-neutral-200" />
@@ -36,7 +39,7 @@ const PropertyGrid = ({ properties, isLoading }: PropertyGridProps) => {
 
   return (
     <section className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6 lg:px-10">
-      <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {properties.map((property) => (
           <PropertyCard key={property.id} {...property} />
         ))}

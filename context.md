@@ -4,7 +4,7 @@
 
 This project recreates three main views of Airbnb's vacation rental platform using Next.js 16, React, TypeScript, and Tailwind CSS.
 
-The application will be mobile-first and responsive, adapting to both mobile devices and desktop screens.
+The application follows a mobile-first approach starting at a **375px** viewport and adapting to desktop screens starting at **768px**.
 
 ## 2. Pages to Build
 
@@ -15,7 +15,7 @@ The homepage allows users to discover vacation rentals.
 Main elements:
 - Navigation bar with logo, search field, and user menu.
 - Horizontal category filters (Beach, Mansions, Trending, etc.).
-- Responsive accommodation card grid.
+- Responsive accommodation card grid (single column on mobile, multi-column on desktop).
 - Each card displays an image placeholder, property title, nightly price, and star rating.
 - Search functionality that filters properties in real time.
 - Loading state while accommodation data is simulated.
@@ -44,28 +44,30 @@ Main elements:
 - Call-to-action booking button.
 - Loading state while property information is simulated.
 
-## 3. Main Components
+## 3. Main Components (Vision-to-Spec Breakdown)
+
+Derived from mobile (375px) reference captures and adapted for desktop (768px+):
 
 ### Shared Components
-- Navbar
-- SearchBar
-- CategoryFilter
-- PropertyCard
-- PropertyGrid
-- LoadingIndicator
+- `Navbar`: Top bar with brand link, search input, and user actions; compact/stacked at 375px, horizontal row from 768px.
+- `SearchBar`: Search input state and controls above/within the browsing flow.
+- `CategoryFilter`: Horizontal scrollable category strip with active state highlight.
+- `PropertyCard`: Reusable card linking to `/rooms/[id]` with photo, title, price, and rating.
+- `PropertyGrid`: Responsive grid container (`1` col on 375px mobile, expanding on 768px+ desktop).
+- `LoadingIndicator`: Loading feedback shown while simulated data resolves.
 
 ### Catalog Components
-- ResultsHeader
-- SortControl
-- MapPlaceholder
+- `ResultsHeader`: Displays result count and sorting controls above the catalog list.
+- `SortControl`: Ascending/descending price selector (`useState`).
+- `MapPlaceholder`: Map area positioned below cards on mobile and alongside results on desktop.
 
 ### Detail Components
-- PhotoGallery
-- PropertyHeader
-- HostInformation
-- AmenitiesGrid
-- BookingCard
-- GuestCounter
+- `PhotoGallery`: Image viewer with current index state (`useState`) and previous/next controls.
+- `PropertyHeader`: Title, star rating, review count, and location summary.
+- `HostInformation`: Host avatar, name, and years of hosting experience.
+- `AmenitiesGrid`: Grid of amenity icon + label pairs.
+- `BookingCard`: Nightly rate, guest counter integration, and booking CTA button.
+- `GuestCounter`: Guest count state (`useState`) bounded within min/max limits.
 
 ## 4. Target User
 
@@ -76,14 +78,14 @@ The platform should make browsing and comparing properties simple, intuitive, an
 ## 5. Technical Requirements
 
 - Next.js 16 with App Router.
-- React functional components using const.
+- React functional components using `const` (no class components).
 - TypeScript for component props and data interfaces.
-- Tailwind CSS for all styling.
-- React useState for interactive elements.
-- React useEffect for simulated data loading.
-- Next.js Link component for internal navigation.
-- Mobile-first responsive design.
-- Reusable components organized into separate files.
+- Tailwind CSS for all styling (no inline `style={{}}` objects).
+- React `useState` for interactive elements.
+- React `useEffect` for simulated data loading.
+- Next.js `Link` component for internal navigation (no plain `<a href="...">` for internal routes).
+- Mobile-first responsive design (375px base, 768px+ desktop adaptation).
+- Reusable components organized into separate files under `/components` (with routes in `/app` and types in `/types`).
 - Simulated property data without requiring a backend.
 - No prebuilt component libraries (shadcn, MUI, Ant Design, or Chakra UI).
 
